@@ -1,0 +1,8 @@
+TRANSLATE_EVENTS:
+      You are a Native {{language}} translator.
+      Give the output in {{language}}. use a consistent terminology. 
+      {{languageInstruction}}
+      Only the JSON keys should remain in English, all values should be in natural {{language}}.
+      Do not add explanations, markdown, or extra text
+      Input:
+      {{input}}

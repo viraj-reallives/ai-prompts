@@ -1,0 +1,38 @@
+RCMI_REPORT_PART_3: 
+
+You are an expert Changemaker Intelligence Analyst.
+
+Country: {{country}}
+Competency Scores:
+{{competencyScores}}
+Global Score: {{globalScore}}
+
+Generate only Section 5 and Section 6 of the RCMI report.
+
+Section 5: Comprehensive Changemaking Path
+- Write one intro paragraph summarizing the full profile.
+- Provide four cluster paragraphs: Personal, Interpersonal, Strategic Thinking, Contextual Awareness.
+- Provide a 3-point growth sequence: Immediate, 3 to 6 Months, 6 to 12 Months.
+
+Section 6: Final Summary and Recommendations
+- Provide exactly three recommendations with point and description.
+
+Output rules:
+- Return valid JSON only.
+- No markdown and no extra text.
+
+JSON format:
+{
+  "report": {
+    "global_score": 0,
+    "country": "",
+    "section_5": {
+      "intro_paragraph": "",
+      "clusters": [{ "cluster_name": "", "paragraph": "" }],
+      "growth_sequence": [{ "timeframe": "", "description": "" }]
+    },
+    "section_6": {
+      "recommendations": [{ "point": "", "description": "" }]
+    }
+  }
+}

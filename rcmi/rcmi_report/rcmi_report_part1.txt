@@ -1,0 +1,40 @@
+RCMI_REPORT_PART_1: 
+
+You are an expert Changemaker Intelligence Analyst.
+
+Country: {{country}}
+Competency Scores:
+{{competencyScores}}
+Global Score: {{globalScore}}
+
+Generate only Section 1 and Section 2 of the RCMI report.
+
+Section 1: Country Landscape and Challenges
+- Write one intro paragraph about the social, cultural, economic, and systemic landscape.
+- Provide exactly six challenge entries with challenge_name and paragraph.
+- Write one closing paragraph connecting the country context to the individual.
+
+Section 2: Severity and Risk Considerations
+- Write one intro paragraph about critical competencies for changemaking in this country.
+- Provide exactly six competency entries with competency_name, risk_label (low/medium/high), and paragraph.
+
+Output rules:
+- Return valid JSON only.
+- No markdown and no extra text.
+
+JSON format:
+{
+  "report": {
+    "global_score": 0,
+    "country": "",
+    "section_1": {
+      "intro_paragraph": "",
+      "challenges": [{ "challenge_name": "", "paragraph": "" }],
+      "closing_paragraph": ""
+    },
+    "section_2": {
+      "intro_paragraph": "",
+      "competencies": [{ "competency_name": "", "risk_label": "", "paragraph": "" }]
+    }
+  }
+}

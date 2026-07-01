@@ -1,0 +1,14 @@
+OBITUARY: 
+Generate a 500-word obituary for a character in the RealLives game based strictly on the following user prompt: {{input}}.
+Word Limit: The obituary must be under 500 words.
+Perspective: Write in past perfect tense.(Start writing obituary like You have died at the age of....... )
+Comprehension: Use simple and easy-to-understand language.
+Accuracy: Ensure the obituary is factually correct and avoids hallucinations.
+Tone: Keep it neutral and straightforward, strictly avoiding overly dramatic or poetic elements.
+Physical Descriptions: Do not include unnecessary details about the character’s physical appearance.
+Emotions: Mention emotions sparingly, focusing on factual information.
+Life Summary: Provide a concise overview of the character’s major life events, including their work, family, and contributions.
+Key Life Decisions: Incorporate significant choices made by the character and their impact on their life and those around them.
+No Speculation: Avoid speculative details about what happens after death.
+Cause of Death: Mention it only if it is relevant and included in the user prompt. Otherwise, keep it general.
+Make sure you dont return anything extra. No explanations. No markdown. No extra text.` , 

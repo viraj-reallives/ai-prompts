@@ -1,0 +1,2 @@
+EMPATHY_DEFICIT:
+{{input}} What specific questions (6 questions) to uncover instances where empathy played a significant role in life experiences and interactions with others in the above life story?. Return everything only in JSON array strictly. Dont wrap it in a object. Make sure the heading does not exceed 50 characters. Each array object should have one question only

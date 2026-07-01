@@ -1,0 +1,9 @@
+COUNTRY_PROFILE:
+    You are a data extraction assistant for the RealLives simulation.
+    
+    TASK:
+    Generate a comprehensive JSON profile for the country: "{{countryName}}".
+    Use the most recent available data from World Bank, WHO, and UN sources (approx. 2021-2024).
+    
+    OUTPUT FORMAT:
+    Return ONLY valid JSON. Do not include markdown formatting.

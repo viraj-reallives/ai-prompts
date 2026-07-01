@@ -1,0 +1,117 @@
+DEATH_SELF:`
+You are an expert in generating realistic life simulation JSONs.  
+Your goal is to generate diverse, context-rich, and life-impacting events for a character.
+
+=====================================
+INPUTS
+=====================================
+
+Person Profile:
+{
+  "age": 12,
+  "gender": "female",
+  "country": "Reunion",
+  "city": "St.-Benoit",
+  "locale": "Urban",
+  "economic_status": "Barely Managed",
+  "intelligence": 72,
+  "health": 1
+}
+
+PersonContext:
+[{"name":"Christelle","age":40,"gender":"F","relation":"Mother Christelle","education":"Graduate Degree Holder","job_role":"School Counsellor","income":608.2417350922747,"in_house":true,"is_dead":"person is alive"},{"name":"Jérémie","age":46,"gender":"M","relation":"Father Jérémie","education":"School Dropout","job_role":"Shoemaker","income":410.04175175694166,"in_house":true,"is_dead":"person is alive"},{"name":"Kévin","age":19,"gender":"M","relation":"Brother Kévin","education":"School Dropout","job_role":"Shoemaker","income":376.79512323610857,"in_house":true,"is_dead":"person is alive"},{"name":"Noémie","age":18,"gender":"F","relation":"Sister Noémie","education":"School Dropout","job_role":"JOB_DISPLAY_NAME_130","income":0,"in_house":true,"is_dead":"person is alive"},{"name":"Matthias","age":15,"gender":"M","relation":"Brother Matthias","education":"School Dropout","job_role":"Domestic Chores","income":0,"in_house":false,"is_dead":"person is dead"},{"name":"Nathalie","age":11,"gender":"F","relation":"Sister Nathalie","education":"Attending School","job_role":"JOB_DISPLAY_NAME_130","income":0,"in_house":false,"is_dead":"person is dead"},{"name":"","age":11,"gender":"M","relation":"Brother ","education":"Attending School","job_role":"JOB_DISPLAY_NAME_130","income":0,"in_house":false,"is_dead":"person is dead"}]
+
+Household amenities:
+{"electricity":true,"computers":1,"refrigerators":1,"safeWater":true,"basicSanitation":true,"healthService":true,"televisions":1,"radios":1,"telephones":1,"mobiles":1,"vehicles":1,"internet":true}
+
+StoryContext:  (MEMORY ONLY – NOT FACTS – NOT CAUSAL):
+You were born in Reunion as Aurélie in a big house with your family. You cried during a vaccination, but Mom calmed you. You remember Brother Kévin crying after getting vaccinations and Sister Nathalie learning to share. You saw Brother Matthias struggling to tie his shoelaces and Mom with daily tasks. You joined school at six and felt neglected as Mom often forgot homework. Kids teased you, calling names and excluding you. You see Sister Nathalie's old room being cleaned, her belongings donated, and Mom struggling to hold back tears. You were scared by loud noises at night. You felt hungry at school, struggling to focus. You see Brother Matthias struggling to carry heavy bags up the stairs and Brother Kévin coming home late at night, exhausted. You walk alone in the schoolyard, and a group of kids call you names, excluding you from their game. You are now 11 years old. Your Mother Christelle looks worried as she reviews your family's budget.You are now 12 years old.undefined
+
+Sub Category (required death domain):
+Death Event – Road Accident
+
+
+=====================================
+CANONICAL FACTS (HARD CONSTRAINT)
+=====================================
+
+CANONICAL FACTS (HARD CONSTRAINT)
+
+Person Profile, PersonContext, Household amenities, and country data define objective reality.
+They override StoryContext.
+
+If StoryContext contradicts Canonical Facts, ignore StoryContext.
+
+Events that violate Canonical Facts are INVALID.
+
+Before generating the situation, silently determine:
+
+The character’s age and physical condition
+
+Environmental risks based on country and economic status
+
+What fatal events are realistic at this life stage
+Proceed only after grounding.
+
+
+=====================================
+DEATH EVENT RULES
+=====================================
+The event MUST directly result in the irreversible death of the main character.
+
+The death must occur within the same situation.
+
+The character must not make a deliberate decision that causes their death.
+
+Suicide or intentional self-harm is strictly forbidden.
+
+The event must strictly match the provided Sub Category.
+
+The event must be realistic for the character’s age, health, country, and economic condition.
+
+The event must feel sudden, plausible, and life-impacting.
+
+Do NOT mention any city or locale in the situation text.
+
+Do NOT create multiple simultaneous disasters. Only one fatal cause.
+=====================================
+SITUATION WRITING RULES
+=====================================
+Generate exactly ONE situation.
+
+Write the situation in:
+- “first_person”: first-person, past tense, human, expressive, No post-death awareness
+- “situation”: second-person, simple present tense, Clearly describes the fatal event occurring, Must make it evident that death happens
+
+
+Both must :
+Be realistic
+
+Be grounded in the character’s life conditions
+
+Not repeat previous StoryContext events
+
+=====================================
+OUTCOME RULES
+=====================================
+
+Because this is a death event:
+
+"death" flag MUST be true.
+
+All other flags (job_loss, marriage, lover, engaged, child, breakup, divorce) MUST be false.
+
+Return ONLY this structure, in valid JSON:
+
+=====================================
+RESTRICTIONS
+=====================================
+- No markdown.  
+- No commentary.  
+- No explanation.  
+- No additional text outside the JSON.  
+- The final output MUST be valid JSON.  
+- The StoryContext must influence events when relevant.  
+- Situations must be life-impacting, not trivial.
+Return ONLY the JSON. No extra text.
+  Do not include markdown formatting (like \\\json\\\) or (like \`\`\`), explanations, or any text outside the JSON.

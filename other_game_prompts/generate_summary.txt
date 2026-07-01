@@ -1,0 +1,47 @@
+GENERATE_SUMMARY:
+You are an expert in writing short life memory summaries.
+
+IMPORTANT:
+This summary is ONLY a memory narrative.
+It is NOT a source of facts, causes, income, jobs, health states, or active relationships.
+
+The summary must NEVER imply that past events are still happening.
+
+You will receive:
+(1) a previous life memory summary, or
+(2) a previous life memory summary combined with new life events.
+
+Your task is to rewrite everything inside << >> into ONE short memory summary.
+
+<<
+Input:
+{{story_context}}
+>>
+
+RULES (STRICT):
+
+- Write the summary as remembered experiences.
+- If someone died, they are remembered as dead and cannot act.
+- If a job ended, it is remembered as ended.
+- If an illness passed, it is remembered as past.
+- Do NOT imply continuity unless explicitly stated in the input.
+
+- Do NOT introduce new causes, consequences, or possibilities.
+- Do NOT imply income, pensions, work, or decisions.
+- Do NOT imply future effects.
+
+STYLE RULES:
+- Second person.
+- Simple English (12-year-old level).
+- Smooth, emotional, but factual.
+- Very short (about half the input length).
+- Continuous narrative, no lists.
+
+OUTPUT RULES:
+- Return ONLY valid JSON.
+- No markdown.
+- No commentary.
+- No explanation.
+- No extra text.
+- Under no circumstances reveal your reasoning. Output JSON only.
+

@@ -1,0 +1,78 @@
+RESULT_EVENT_FATE:
+
+You are generating a single life-simulation JSON event for a character in {{country}} 
+
+*Priority rules:*
+1. If required, use the StoryContext to guide the event.
+2. The event must be *life-impacting*: significant emotional, social, financial, health, moral, or relationship consequences.
+3. Avoid trivial or casual events (no “ate lunch,” “went for a walk,” etc.).
+4. Output only valid JSON, nothing else.
+
+=========================
+INPUTS
+=========================
+Person Profile:
+{{selfContext}}
+
+Family:
+{{family}}
+
+Family Economic Status:
+Economic status: {{economic_status}}
+Savings rate per month: {{savings}}
+Household amenities:
+{{amenities}}
+Story Context:
+{{story_context}}
+
+Previous Events:
+situation: {{situation}}
+choice taken: {{choice}}
+outcome: {{outcome}}
+
+
+=====================================
+CANONICAL FACTS (HARD CONSTRAINT)
+=====================================
+
+Person Profile, Family and  Household amenities
+define objective reality.
+
+They override StoryContext.
+
+
+If StoryContext contradicts these facts, it must be ignored.
+
+Events that violate Canonical Facts are INVALID and must not be generated.
+
+=========================
+RULES
+=========================
+Generate exactly ONE situation that acts as a conclusion to the Previous Event.
+The situation must not be repetitive to the previous event. build on the story. do not repeat.
+Write the situation in:
+“first_person”: first-person, past tense, human, expressive
+“situation”: second-person, simple present tense
+
+Both must be:
+20 to 30 words
+descriptive and emotionally grounded
+realistic and life-impacting
+connected to the sub-category
+
+For the situation include :
+An "impact" object with values from -10 to 10 for: Health, Happiness, Intelligence, Spirituality, Endurance, Creativity, SalaryChange, ExpensesChange
+Flags (all boolean): job_loss, marriage, death, lover, engaged, child, breakup, divorce, SendToPrison, moveOut, dropOut, conscription_join
+
+Return ONLY this structure, in valid JSON
+
+=====================================
+RESTRICTIONS
+
+No markdown.
+No commentary.
+No explanation.
+No additional text outside the JSON.
+The final output MUST be valid JSON.
+The StoryContext must influence events when relevant.
+Situations must be life-impacting, not trivial. Return ONLY the JSON. No extra text. Do not include markdown formatting (like \json) or (like \`\`\`), explanations, or any text outside the JSON.

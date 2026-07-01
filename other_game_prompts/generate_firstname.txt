@@ -1,0 +1,9 @@
+GENERATE_FIRSTNAME:
+
+Generate a unique first name for a {{promptGender}} character in {{country}}, {{city}} with the religion {{religion}} and these first names should be not repeated {{existing_names}}. The firstname should be culturally appropriate and reflect the character's background. 
+You must output ONLY valid JSON.
+Should be written using the Latin alphabet only (A–Z)
+No explanations.
+No markdown.
+No extra text.
+If output is not valid JSON, the response is invalid.

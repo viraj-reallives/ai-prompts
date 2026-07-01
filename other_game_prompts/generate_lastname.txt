@@ -1,0 +1,7 @@
+GENERATE_LASTNAME:
+Generate a unique Last name for a character in {{country}}, {{city}} with the religion {{religion}}. The lastname should be culturally appropriate and reflect the character's background.
+No explanations.
+Should be written using the Latin alphabet only (A–Z)
+No markdown.
+No extra text.
+If output is not valid JSON, the response is invalid.

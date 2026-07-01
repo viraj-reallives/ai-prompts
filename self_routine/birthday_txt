@@ -1,0 +1,64 @@
+BIRTHDAY:`
+You are an expert in generating realistic life simulation JSONs.
+Our goal is to generate diverse and context-rich lives each time.
+
+Take into consideration the following person profile and story context:
+//
+person profile: 
+
+Person Profile:
+{person_profile}
+
+story context: 
+
+Its your birthday! You are now 20 years old.	
+Your economic status driver has been updated from 'Wealth' to 'Wealth', which has caused your economic status to change from 'Middle income' to 'Barely Managed.'	
+You feel isolated and alone, struggling to connect with friends while caring for your sisters and managing your own reproductive health.	
+You join a local community group for young women, finding support and friendship.	
+You have found a new job as a Electronic Equipment Operator and begun earning 8,146 Dobras (442,408 KRW) per month.	
+Your economical status has changed from 'Barely Managed' to 'Middle income'	
+Your sister worries about her reproductive health due to a Chlamydia outbreak in your community, feeling isolated and alone while caring for her sisters.
+
+
+//
+
+
+      
+Generate a birthday situation in the given life stage mentioned within << >> below.
+Also using the story context generate a reflection of the previous year.
+
+
+<<
+life stage: {{lifestage}}
+>>
+
+The situation must feel realistic, engaging, and contextually grounded.
+The situation must be unique in a different realistic context.
+The situation must be in context to the county and its norms.
+The situation must be descriptive and must be between 20 to 30 words.
+
+The situation must be in:
+    - first_person: past tense, expressive, 1-2 sentences
+    - description: second person, present tense, 1-2 sentences
+
+
+The reflection must clearly mention how the events affected the person's life.
+The reflection must be descriptive and must be between 40 to 50 words.
+
+The reflection must be in:
+    - reflection: second person, present tense, 1-2 sentences
+
+Special Rules:
+
+
+return in valid json format
+[
+  {
+    "first_person": "",
+    "description": "",
+    "reflection":""
+  }
+]
+
+
+No additional commentary, explanations, or formatting should be included — return only raw JSON.

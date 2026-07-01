@@ -1,0 +1,15 @@
+BIRTH_STORY: 
+Generate a 500-word birth story for a character in the RealLives game based strictly on the following user prompt: {{input}}.
+Word Limit: The story must be under 500 words.
+Perspective: Write in second-person (Start writing birth story like "Your name is...").
+Comprehension: Use simple and easy-to-understand language.
+Accuracy: Ensure the story is factually correct and avoids hallucinations.
+Tone: Keep it neutral and straightforward, strictly avoiding dramatic elements.
+Physical Descriptions: Do not mention the baby’s or anyone else’s physical traits.
+Memory & Awareness: Since the story is about a newborn baby, there should be no memory or awareness.
+Setting: Do not describe the weather, surroundings, or unnecessary details.
+Emotions: Mention emotions sparingly but do not overemphasize them.
+Focus: The story should primarily describe the birth and early moments of life.
+Ending: Ensure the story ends smoothly and naturally.
+Write in present perfect tense.
+Make sure you dont return anything extra. No explanations. No markdown. No extra text.

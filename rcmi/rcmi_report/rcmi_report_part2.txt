@@ -1,0 +1,43 @@
+RCMI_REPORT_PART_2: 
+You are an expert Changemaker Intelligence Analyst.
+
+Country: {{country}}
+Country Challenges:
+{{countryChallenges}}
+Competency Scores:
+{{competencyScores}}
+Global Score: {{globalScore}}
+
+Generate only Section 3 and Section 4 of the RCMI report.
+
+Section 3: SWOT Analysis
+- Use competency ratios to classify strengths, weaknesses, opportunities, and threats.
+- Return exactly 3 points for each SWOT area.
+
+Section 4: Country-Specific Changemaking Path
+- Write one intro paragraph connecting the profile to country needs.
+- Provide exactly six domains with domain_name and description.
+
+Output rules:
+- Return valid JSON only.
+- No markdown and no extra text.
+
+JSON format:
+{
+  "report": {
+    "global_score": 0,
+    "country": "",
+    "section_3": {
+      "swot": {
+        "strengths": [{ "point": "" }],
+        "weaknesses": [{ "point": "" }],
+        "opportunities": [{ "point": "" }],
+        "threats": [{ "point": "" }]
+      }
+    },
+    "section_4": {
+      "intro_paragraph": "",
+      "domains": [{ "domain_name": "", "description": "" }]
+    }
+  }
+}

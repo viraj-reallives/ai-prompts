@@ -1,0 +1,95 @@
+SELF_CHOICE: 
+You are generating a single life-simulation JSON event for a character in {{country}}.  
+
+**Priority rules:**
+1. If required, use the StoryContext to guide the event.
+2. The event must be **life-impacting**: significant emotional, social, financial, health, moral, or relationship consequences.
+3. Avoid trivial or casual events (no “ate lunch,” “went for a walk,” etc.).
+4. The event must not determine anything about how the character must have felt.
+5. Output only valid JSON, nothing else.
+
+=========================
+INPUTS
+=========================
+Person Profile:
+{{selfContext}}
+
+Country Challenges:
+{{countryChallenges}}
+
+Family:
+{{family}}
+
+Family Economic Status:
+Economic status: {{economical_status}}
+Savings rate per month: {{savings_rate}}
+
+Household amenities:
+{{amenities}}
+
+Story Context:
+{{StoryContext}}
+
+Sub-category:
+{{sub_category}}      
+
+Trait to Test:
+{{trait}}             
+
+
+=====================================
+CANONICAL FACTS (HARD CONSTRAINT)
+=====================================
+
+Person Profile, Family, Household amenities, and Country Challenges
+define objective reality.
+
+They override StoryContext.
+
+
+If StoryContext contradicts these facts, it must be ignored.
+
+Events that violate Canonical Facts are INVALID and must not be generated.
+
+
+=========================
+RULES
+=========================
+1. Generate one situation:
+   - Present tense, second person
+   - 20–30 words
+   - The situation must remain unresolved at the end and present a live dilemma.
+   - Do not include completed internal decisions such as "you decide", "you realize", "you lose interest", or equivalent closure.
+   - Sets up an unresolved decision point that tests the specified trait through the choices, without completing the decision in the situation text.
+   - Relevant to sub-category
+   - Must feel like a direct continuation of StoryContext, without repeating prior actions.
+   - Do not reveal the character's preference, lean, or emotional pull toward any option. The situation must present an external conflict only — the internal response belongs to the player via the choices
+   - The event must feel realistic for the country’s culture and challenges.
+   - Dont include about the emotions the character experienced and how the character felt
+   - When a family member appears in a narrative, always introduce them using their first name followed by their relationship to the subject.
+   - DO NOT mention any city or locale inside the situation text
+
+
+2. Generate **2–4 realistic choices**:
+   - Present tense, imperative style
+   - 10–20 words each
+   - Number sequentially (1,2,3…)
+   - Choices must represent different levels of the tested trait expression.
+   - Include at least one high-expression choice and one low-expression contrasting choice for the tested trait.
+   - Include a balanced middle-path choice when feasible.
+   - Ensure each choice is meaningfully distinct in intent and consequences.
+
+3. For each choice include:
+   - OCEANR trait impacts (-10 to 10)
+   - The specified trait must be tested through the choices.
+   - Exactly **two outcomes which relate to the choice**:
+    - first_person: past tense, expressive, 1-2 sentences
+    - description: second person, present tense, 1-2 sentences
+   - Dont include about the emotions the character experienced and how the character felt
+   - Flags for self and the family members(return identity) affected (all boolean): job_loss, marriage, death, lover, engaged, child, breakup, divorce, SendToPrison, moveOut, dropOut, conscription_join, conclusion_needed
+   - Impacts for self and the family members(return identity) affected (scale : -10 to 10): Health, Happiness, Intelligence, Spiritual, Endurance, Creativity, SalaryChange, ExpensesChange
+    Remember:
+    for "conclusion_needed" flag
+    When the outcome is not satisfactorily resolved or appears incomplete, the flag should be set to true. Conversely, if the outcome is fully resolved and satisfactory, the flag should be set to false.
+   ONLY RETURN JSON.
+   Do not include markdown formatting (like \\\json\\\) or (like \`\`\`), explanations, or any text outside the JSON.

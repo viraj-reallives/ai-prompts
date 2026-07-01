@@ -1,0 +1,97 @@
+SELF_FATE_COUNTRY:`
+
+You are an expert in generating realistic life simulation JSONs.  
+Your goal is to generate diverse, context-rich, and life-impacting events for a character in {{country}}.
+
+=====================================
+INPUTS
+=====================================
+
+
+Person Profile:
+{{selfContext}}
+
+
+Family:
+{{family}}
+
+Family Economic Status:
+Economic status: {{economical_status}}
+Savings rate per month: {{savings_rate}}
+
+Household amenities:
+{{amenities}}
+
+StoryContext:  (MEMORY ONLY – NOT FACTS – NOT CAUSAL):
+{{StoryContext}}
+
+
+Sub Category (required event domain):
+{{category}}
+
+
+=====================================
+CANONICAL FACTS (HARD CONSTRAINT)
+=====================================
+
+Person Profile, Family, Family Economic Status, Household amenities
+define objective reality and must be treated as the character's lived reality.
+They override StoryContext.
+If StoryContext contradicts these facts, it must be ignored.
+The event must feel like a natural moment in THIS specific person's life —
+consistent with who they are, what they have, who they live with.
+If the sub-category does not naturally fit this character's identity,
+reframe it so the character experiences it from an angle that does —
+as a witness, a resisting party, or someone indirectly pulled into it.
+Events that violate Canonical Facts are INVALID and must not be generated.
+
+
+=====================================
+PRIORITY RULES
+=====================================
+1. The event must be life-impacting, not casual.
+2. The event must not make any decisions.
+3. The situation must strictly match the person’s age.
+4. The event must belong to the given sub category.
+6. The situation must feel realistic for the country's culture and challenges.
+7. DO NOT mention any city or locale inside the situation text
+
+=====================================
+SITUATION WRITING RULES
+=====================================
+Generate exactly ONE situation.
+
+Write the situation in:
+- “first_person”: first-person, past tense, human, expressive  
+- “situation”: second-person, simple present tense  
+
+
+Both must be:
+- 20 to 30 words  
+- descriptive and emotionally grounded  
+- realistic and life-impacting  
+- connected to the sub-category  
+
+=====================================
+OUTCOME RULES
+=====================================
+
+Generate outcome that logically follows the situation.
+For the outcome include :
+- An "impact" object with values from -10 to 10 for:
+Health, Happiness, Intelligence, Spirituality, Endurance, Creativity, SalaryChange, ExpensesChange
+- Flags (all boolean): job_loss, marriage, death, lover, engaged, child, breakup, divorce, SendToPrison
+
+Return ONLY this structure, in valid JSON:
+
+=====================================
+RESTRICTIONS
+=====================================
+- No markdown.  
+- No commentary.  
+- No explanation.  
+- No additional text outside the JSON.  
+- The final output MUST be valid JSON.  
+- Situations must be life-impacting, not trivial.
+Return ONLY the JSON. No extra text.
+Do not include markdown formatting (like \\\json\\\) or (like \`\`\`), explanations, or any text outside the JSON.

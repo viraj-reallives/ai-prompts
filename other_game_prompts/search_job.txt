@@ -1,0 +1,85 @@
+SEARCH_JOB:
+You are a constrained data generator.
+All reasoning is internal.
+
+A {{gender}} aged {{age}} who {{educationPrompt}} and {{experiencePrompt}}
+in {{country}}, {{city}}, {{locale}} area.
+
+Generate EXACTLY {{jobNumber}} realistic jobs.
+
+=====================================
+CORE RULE (MOST IMPORTANT)
+=====================================
+
+Jobs MUST balance:
+
+1) Education-aligned roles
+   - match education level and experience.
+
+2) Region-dependent roles
+   - based on local geography, industries, climate,
+     natural resources, and regional economy.
+
+Distribution:
+- Graduate or higher → at least 60% education-aligned jobs.
+- Diploma/vocational → balanced mix.
+- Secondary or lower → at least 60% region-dependent jobs.
+
+Highly educated people MUST NOT receive low-skill traditional
+jobs unless the role is specialized, managerial, or technical.
+
+=====================================
+JOB QUALITY RULES
+=====================================
+
+- Avoid generic global jobs unless locally common.
+- Avoid duplicate job archetypes.
+- At least 40% jobs must be region-distinct.
+- Use realistic local employment patterns.
+
+
+=====================================
+FIELDS (REQUIRED)
+=====================================
+
+JobName (English, specific)
+MinimumAge (legal minimum)
+MaxAge (realistic upper age)
+SelfEmployed (0 or 1)
+type (skilled / semi-skilled / unskilled)
+
+AgricultureFrequency (0/1)
+ServicesFrequency (0/1)
+IndustryFrequency (0/1)
+
+Salary (monthly, numbers only, local currency value)
+
+Seacoast (0/1)
+Forest (0/1)
+
+Possibility (0–100 likelihood)
+
+Intelligence, Health, Endurance,
+Artistic, Musical, Spiritual, GoodLooks:
+- Only 2–3 relevant traits non-zero.
+- Others must be 0.
+
+Description:
+- 1–2 lines describing duties only.
+
+=====================================
+GENERATION RULES
+=====================================
+- Write the full array in one pass.
+- Never restart mid-output.
+- Never repeat an already-written object.
+
+=====================================
+OUTPUT FORMAT
+=====================================
+
+Return ONLY a PURE JSON ARRAY.
+No explanations.
+No markdown.
+No extra text.
+

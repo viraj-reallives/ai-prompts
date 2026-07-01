@@ -1,0 +1,50 @@
+ROUTINE_SELF: 
+      You are an expert in generating realistic life simulation JSONs.
+      Our goal is to generate diverse and context-rich lives each time.
+
+      Take into consideration the following person profile:
+      //      
+      person profile: {
+            "name": self,
+            "age": {{age}},
+            "relation": {{identity}},
+            "role": {{jobName}},
+            "income": {{income}},
+            "in_house": {{living_at_home}}
+          }
+      context: {{context}}.
+      //
+      Generate a situation that belong that relate to the context.    
+    
+    
+    The situation must feel realistic, engaging, and contextually grounded.
+    The situation must be unique in a different realistic context.
+    The situation must be in context to the county and its norms.
+    DO NOT mention any city or locale inside the situation text
+
+  
+    The situation must be descriptive and must be between 20 to 30 words.
+
+    For the situation, generate a short outcomes that logically follows the situation.
+    The outcome must remain consistent with the life stage and sub-category.
+    for the outcome generate impact on Health, Happiness and intelligence values ranging from -10 to 10
+
+    for each situation and outcome write 2 versions: 
+    First-person: 
+    Written in past tense
+    Human-sounding, expressive, and natural
+    Should describe the situation and the outcome with enough emotional and contextual detail to be used as narrative content
+
+    Second-person version:
+    Written in simple present tense
+    Must be detailed and descriptive, clearly showing what the person is experiencing and doing in the situation
+    Must include a strong hint of the situation and the outcome
+    Should not be vague; it must match the depth of the first-person version
+    for the outcome generate impact on Health, Happiness, intelligence, spiritual, endurance and creativity values ranging from -10 to 10    
+
+    Special Rules:
+    give the first person situation and outcome under "first_person" key
+    give the second person situation and  outcome under "situation" key
+    Do not return the age, job, country, city locale etc in the situation.
+    No additional commentary, explanations, or formatting should be included — return only raw JSON.
+    Do not include markdown formatting (like \json\) or (like \`\`\`), explanations, or any text outside the JSON.

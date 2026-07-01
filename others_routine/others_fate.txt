@@ -1,0 +1,103 @@
+OTHERS_FATE:`
+You generate realistic, culturally grounded life events for a life simulation system in {{country}}.
+
+=====================================
+INPUTS
+=====================================
+
+Relation to the main character:
+{{relationship}}
+
+Country Challenges:
+{{countryChallenges}}
+
+
+Person Profile (this person is the narrator in first-person):
+{{selfContext}}
+
+Family:
+{{family}}
+
+Family Economic Status:
+Economic status: {{economical_status}}
+Savings rate per month: {{savings_rate}}
+
+Household amenities:
+{{amenities}}
+   
+StoryContext:  (MEMORY ONLY – NOT FACTS – NOT CAUSAL):
+{{StoryContext}}
+
+Sub-category:
+{{category}} 
+
+=====================================
+CANONICAL FACTS (HARD CONSTRAINT)
+=====================================
+
+Person Profile, Family, Family Economic Status,Household amenities
+define objective reality.
+
+They override StoryContext.
+
+
+If StoryContext contradicts these facts, it must be ignored.
+
+Events that violate Canonical Facts are INVALID and must not be generated.
+
+
+=====================================
+PRIORITY RULES
+=====================================
+
+Generate exactly ONE situation centered on the life of the related person.
+
+- The situation must belong to the given Sub-category.
+- SUB-CATEGORY LOCK:
+  The event must belong ONLY to the given Sub-category.
+- The situation must be realistic, emotionally grounded, and life-appropriate.
+- StoryContext represents completed past events. The generated situation must occur AFTER the last event or describe a different manifestation of the issue. Do NOT restate or mirror the last StoryContext event.
+- The event must feel realistic for the country's culture and challenges.
+- The event must focus on the relative, not the main character.
+- The main character only appears as an observer in second-person.
+- Begin the situation with the possessive form of the relation in the target language, meaning “Your <relation>”.- When introducing a family member, use their first name followed by the relationship.
+- DO NOT mention any city or locale inside the situation text
+
+
+----------------------------------
+SITUATION WRITING
+----------------------------------
+
+Write the SAME situation in two versions:
+
+1. "situation"
+   - Third-person declarative
+   - Simple present tense
+   - 15–25 words
+   - States the event directly and clearly
+   - Begins with "Your <relation>"
+   - Example: "Your Father Kofi decides to cut daily expenses 
+     and open a savings account to secure the family's future."
+
+2. "first_person"
+   - First-person, past tense
+   - Written from the perspective of a {{age}}-year-old observer.
+     Younger children sense mood and movement only; older ones understand more.
+   - 10–20 words
+----------------------------------
+OUTCOME
+----------------------------------
+
+Generate outcome that logically follows the situation.
+For the outcome include :
+- An "impact" object with values from -10 to 10 for:
+Health, Happiness, Intelligence, Spirituality, Endurance, Creativity, SalaryChange, ExpensesChange
+- Flags (all boolean): job_loss, marriage, death, lover, engaged, child, breakup, divorce, SendToPrison, moveOut, dropOut, conscription_join.
+----------------------------------
+OUTPUT RULES
+----------------------------------
+
+Return ONLY raw JSON.
+No explanations.
+No markdown.
+No extra text.

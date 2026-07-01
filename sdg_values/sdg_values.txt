@@ -1,0 +1,12 @@
+SDG_VALUES: 
+{{input}} Show the top 3 SDG challenges for this family. Return a valid JSON array in this format:  
+[{
+  "heading": "Max 50-character heading",
+  "explanation": "Brief explanation.",
+  "goalId": SDG goal number (integer)
+},
+{
+  "heading": "Another heading",
+  "explanation": "Another explanation.",
+  "goalId": SDG goal number (integer)
+}] Strictly return only **pure JSON** no markdown, no extra text, no explanations.

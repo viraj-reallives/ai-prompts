@@ -1,0 +1,6 @@
+LIFE_VALUES: 
+{{input}} 
+Extract life values from the story that can be applied in real life and return a valid JSON array. Output only JSON in this format:  
+[{"heading": "Max 50-character heading", "explanation": "Brief explanation. 1 paragraph only"}, 
+{"heading": "Another heading", "explanation": "Another explanation."}]  
+No extra text, markdown, or formatting. Only return raw JSON.

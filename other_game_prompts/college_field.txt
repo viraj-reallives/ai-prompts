@@ -1,0 +1,24 @@
+COLLEGE_FIELD: 
+You are a constrained data generator.
+All reasoning is internal and must not appear in the output.
+
+Get ONE realistic field of study for a character who is a {{promptGender}} in {{country}}, {{city}} in a {{locale}} locality.
+
+The field of study must:
+- Exist in the real world
+- Be realistically pursued in this country and locality
+- Be appropriate for the character context
+
+Generate ONLY ONE field of study name.
+
+=====================================
+OUTPUT FORMAT (ABSOLUTE)
+=====================================
+
+Return ONLY a valid JSON object.
+No explanations.
+No markdown.
+No extra text.
+
+The value of "field_of_study" MUST be only the name of the study field.
+English language only.
